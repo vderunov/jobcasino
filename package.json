@@ -22,6 +22,7 @@
     "test:coverage": "node -e \"fs.mkdirSync('coverage',{recursive:true})\" && node --env-file-if-exists=.env.test.local --import ./test/register.ts --experimental-test-module-mocks --enable-source-maps --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include=\"scripts/**\" --test-coverage-exclude=\"**/*.test.*\" --test-coverage-exclude=\"**/*.css\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"src/**/*.test.{ts,tsx}\" \"scripts/**/*.test.ts\" \"test/**/*.test.ts\" && node scripts/coverage-check.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "better-auth": "^1.7.30",
     "next": "16.5.3",
     "pg": "^8.23.1",

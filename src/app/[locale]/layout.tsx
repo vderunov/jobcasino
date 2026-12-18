@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { DM_Serif_Display, Inter, JetBrains_Mono } from "next/font/google";
 import { locales } from "@/i18n/config.ts";
@@ -44,7 +45,11 @@ export default async function RootLayout({
       lang={await getLocale()}
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: page views, no cookies. In development it only logs to the console. */}
+        <Analytics />
+      </body>
     </html>
   );
 }
