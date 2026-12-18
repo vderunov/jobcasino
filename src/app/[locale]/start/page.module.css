@@ -89,3 +89,69 @@
   background: var(--color-brass);
   color: var(--color-felt);
 }
+
+.danger {
+  justify-self: center;
+  width: min(100%, 720px);
+  margin-top: 24px;
+  color: var(--color-on-felt-muted);
+  font-size: 15px;
+}
+
+/* Plain text would not look clickable: an underline marks it as a control. */
+.danger summary {
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.danger[open] {
+  display: grid;
+  gap: 12px;
+}
+
+.danger p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.danger form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--color-cream);
+  cursor: pointer;
+}
+
+.confirm input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-burgundy);
+}
+
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-burgundy);
+  color: #fff6e3;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

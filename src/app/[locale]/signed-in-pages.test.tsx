@@ -180,6 +180,27 @@ describe("signed-in pages", { skip: skipWithoutDb }, () => {
         "Sign out",
       );
       assert.equal(root.querySelector('[role="alert"]'), null);
+      // Deleting the account sits closed at the bottom and needs the box ticked.
+      const danger = root.querySelector("main details");
+      assert.equal(danger?.getAttribute("open"), null);
+      assert.equal(
+        danger?.querySelector("summary")?.textContent,
+        en.account.delete,
+      );
+      const box = danger?.querySelector('input[name="confirm"]');
+      assert.equal(box?.getAttribute("type"), "checkbox");
+      assert.equal(box?.getAttribute("required"), "");
+      assert.equal(
+        danger?.querySelector("label")?.textContent,
+        en.account.confirm,
+      );
+      const button = danger?.querySelector("button[type=submit]");
+      assert.equal(button?.textContent, en.account.button);
+      assert.equal(
+        danger?.querySelector(`#${button?.getAttribute("aria-describedby")}`)
+          ?.textContent,
+        en.account.deleteHint,
+      );
     });
 
     it("a candidate spins the job roulette and edits the ticket", async () => {

@@ -54,6 +54,12 @@
     "ready": "Ready",
     "setup": "Set up"
   },
+  "account": {
+    "delete": "Delete account",
+    "deleteHint": "This removes your candidate profile, your company with its roles (if nobody else is in it), your intros and your spins. People you matched with lose your contacts. It can't be undone.",
+    "confirm": "I understand, delete everything",
+    "button": "Delete my account"
+  },
   "form": {
     "choose": "Select…",
     "optional": "optional",

@@ -153,4 +153,41 @@ describe("auth and sessions (Postgres)", { skip: skipWithoutDb }, () => {
     await signIn(await user());
     assert.equal(await redirectOf(() => actions.signOut("xx")), "/en");
   });
+
+  it("deleting the account needs a session, a known locale and the ticked box", async () => {
+    const form = (confirm?: string) => {
+      const data = new FormData();
+      if (confirm) data.set("confirm", confirm);
+      return data;
+    };
+    assert.equal(
+      await actions.deleteAccountAction("xx", form("on")),
+      undefined,
+    );
+    assert.equal(
+      await redirectOf(() => actions.deleteAccountAction("en", form("on"))),
+      "/en/sign-in?next=%2Fen%2Fstart",
+    );
+    const id = await user();
+    await signIn(id);
+    // Without the box nothing happens.
+    assert.equal(
+      await redirectOf(() => actions.deleteAccountAction("en", form())),
+      "/en/start",
+    );
+    assert.equal(
+      (await db.query("SELECT 1 FROM users WHERE id = $1", [id])).rows.length,
+      1,
+    );
+
+    assert.equal(
+      await redirectOf(() => actions.deleteAccountAction("uk", form("on"))),
+      "/uk",
+    );
+    assert.equal(
+      (await db.query("SELECT 1 FROM users WHERE id = $1", [id])).rows.length,
+      0,
+    );
+    assert.equal(await session.getSession(), null);
+  });
 });

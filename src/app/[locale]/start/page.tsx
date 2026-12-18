@@ -1,5 +1,6 @@
 import { loadRoles } from "@/domain/roles.ts";
 import { getDictionary } from "@/i18n/dictionaries.ts";
+import { deleteAccountAction } from "@/shared/auth/actions.ts";
 import { requireUser } from "@/shared/auth/session.ts";
 import { AppHeader } from "@/shared/ui/app-header.tsx";
 import { Icon } from "@/shared/ui/icon.tsx";
@@ -47,6 +48,26 @@ export default async function StartPage() {
             </li>
           ))}
         </ul>
+
+        {/* Out of the way and two steps deep: open, then tick the box. */}
+        <details className={styles.danger}>
+          <summary>{t.account.delete}</summary>
+          <p id="delete-hint">{t.account.deleteHint}</p>
+          <form action={deleteAccountAction.bind(null, locale)}>
+            <label className={styles.confirm}>
+              <input type="checkbox" name="confirm" required />
+              {t.account.confirm}
+            </label>
+            <button
+              type="submit"
+              className={styles.deleteButton}
+              aria-describedby="delete-hint"
+            >
+              <Icon name="x" size={18} />
+              {t.account.button}
+            </button>
+          </form>
+        </details>
       </main>
     </div>
   );
