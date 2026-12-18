@@ -1,0 +1,127 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 16px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  color: inherit;
+  opacity: 0.8;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.tab:hover,
+.tab[aria-current="page"] {
+  opacity: 1;
+  background: rgb(201 162 74 / 0.18);
+}
+
+.badge {
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: #8e2b37;
+  color: #fff6e3;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--radius-pill);
+  border: 1px solid currentcolor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.limited {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 0 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-no-tint);
+  color: var(--color-no);
+}
+
+/* Phones: the sections become a bottom tab bar. */
+@media (max-width: 640px) {
+  .tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid rgb(201 162 74 / 0.35);
+    background: #0b241d;
+    color: var(--color-cream);
+  }
+
+  .tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 62px;
+    padding: 0;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .tab:hover,
+  .tab[aria-current="page"] {
+    background: transparent;
+    color: var(--color-brass-light);
+  }
+
+  .badge {
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 6px);
+  }
+
+  .header {
+    padding-block: 12px;
+  }
+}

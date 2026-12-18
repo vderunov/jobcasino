@@ -1,0 +1,123 @@
+/* Design tokens — variant A "retro casino + calm tropical landing". */
+:root {
+  /* Landing (calm, tropical) */
+  --color-sand: #f5efe4;
+  --color-sand-deep: #e9dfcc;
+  --color-paper: #fffdf7;
+  --color-ink: #14302e;
+  --color-ink-soft: #4a605d;
+  --color-sea: #1f5f66;
+  --color-sea-deep: #2d6a6e;
+  --color-sea-tint: #dcebe8;
+  --color-gold-soft: #f2d9a0;
+  --color-line: #e6dcc9;
+
+  /* App (retro casino) */
+  --color-felt: #0f2e25;
+  --color-felt-soft: #1e4a3b;
+  --color-burgundy: #6e1f2a;
+  --color-burgundy-deep: #3e0f16;
+  --color-brass: #c9a24a;
+  --color-brass-light: #e3c77a;
+  --color-cream: #f3e9d2;
+  --color-cream-paper: #fffbf1;
+  --color-cream-line: #e2d3b0;
+  --color-on-felt-muted: #c9d4cc;
+
+  /* Status */
+  --color-ok: #1f5a3e;
+  --color-ok-tint: #dcebdd;
+  --color-no: #8e2b2b;
+  --color-no-tint: #f6e2df;
+  /* Borders that mark a control (inputs, chips): at least 3:1 against paper. */
+  --color-field-line: #857a63;
+
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --tap: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-sand);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-sea);
+}
+
+:focus-visible {
+  /* 3:1 against what's behind: sea on paper, light brass on felt (set by dark surfaces). */
+  outline: 3px solid var(--focus-ring, var(--color-sea));
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion must beat component styles */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion must beat component styles */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Room for the fixed bottom tab bar of signed-in screens on phones. */
+@media (max-width: 640px) {
+  body:has([data-tabbar]) {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+}

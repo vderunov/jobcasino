@@ -1,0 +1,343 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px var(--gutter);
+  background: var(--color-sand);
+}
+
+.card {
+  width: min(100%, 440px);
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 20px 60px rgb(20 48 46 / 0.08);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sea-tint);
+  color: var(--color-sea);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 6vw, 36px);
+  line-height: 1.1;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-ink-soft);
+  line-height: 1.5;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding-inline: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-field-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.input:focus-visible {
+  outline-offset: 0;
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 24px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.primary {
+  border: 0;
+  background: var(--color-sea);
+  color: var(--color-paper);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ghost {
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-no-tint);
+  color: var(--color-no);
+}
+
+.footnote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+/* App sheets: cream card on felt, wider grid for long forms. */
+.felt {
+  min-height: 100svh;
+  padding-bottom: 48px;
+  background: radial-gradient(
+    circle at 50% 20%,
+    var(--color-felt-soft),
+    var(--color-felt) 70%
+  );
+  color: var(--color-cream);
+  --focus-ring: var(--color-brass-light);
+}
+
+.sheet {
+  --focus-ring: var(--color-sea);
+  width: min(100% - 2 * var(--gutter), 760px);
+  margin-inline: auto;
+  display: grid;
+  gap: 24px;
+  padding: clamp(20px, 5vw, 40px);
+  border-radius: var(--radius-lg);
+  background: var(--color-cream-paper);
+  border: 2px solid var(--color-brass);
+  color: var(--color-ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.select {
+  composes: input;
+  appearance: auto;
+}
+
+/* Fixed text before an input (e.g. "linkedin.com/in/"): the box draws the border. */
+.prefixed {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--color-field-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+}
+
+.prefixed:focus-within {
+  outline: 3px solid var(--focus-ring, var(--color-sea));
+  outline-offset: 2px;
+}
+
+.prefixed .input {
+  border: 0;
+  padding-inline-start: 0;
+  background: transparent;
+}
+
+.prefixed .input:focus-visible {
+  outline: none;
+}
+
+.prefix {
+  padding-inline-start: 16px;
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+
+.small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}
+
+.fieldError {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-no);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-field-line);
+  background: var(--color-paper);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* A list with nothing on screen (every chip hidden, no message) draws no empty frame. */
+.pickList:not(:has(> label:not([hidden]), > output:not(:empty))) {
+  display: none;
+}
+
+.chip[hidden] {
+  display: none;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--color-felt);
+  background: var(--color-felt);
+  color: var(--color-cream);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring, var(--color-sea));
+  outline-offset: 2px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-felt);
+}
+
+/* Shown only when a matching checkbox is on (no JS). */
+.whenLocal,
+.whenRestricted {
+  display: none;
+}
+
+form:has(input[data-local]:checked) .whenLocal,
+form:has(input[data-restricted]:checked) .whenRestricted {
+  display: grid;
+}
+
+/* No scroll box of its own: a scroller inside the page traps the thumb on phones. */
+.pickList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-cream-line);
+  background: var(--color-paper);
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-ok-tint);
+  color: var(--color-ok);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheetTitle {
+  composes: title;
+  color: var(--color-burgundy);
+}

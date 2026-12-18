@@ -1,0 +1,135 @@
+.card {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-cream-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  --focus-ring: var(--color-sea);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  background: var(--color-sand-deep);
+}
+
+.accepted {
+  background: var(--color-ok-tint);
+  color: var(--color-ok);
+}
+
+.pending {
+  background: var(--color-gold-soft);
+}
+
+.declined,
+.expired,
+.not_a_fit {
+  background: var(--color-no-tint);
+  color: var(--color-no);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.facts dt {
+  color: var(--color-ink-soft);
+}
+
+.fact {
+  display: contents;
+}
+
+.links a {
+  display: block;
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Phones: the label above the value, so a link or an address gets the whole width and
+   breaks mid-word only if it is longer than the card. */
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .fact + .fact dt {
+    margin-top: 8px;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety {
+  border-top: 1px solid var(--color-cream-line);
+  padding-top: 8px;
+  font-size: 14px;
+}
+
+.safety summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.safetyForm {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 12px;
+}
+
+.safetyForm label,
+.safetyForm textarea {
+  width: 100%;
+}
+
+.blocked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-no);
+}

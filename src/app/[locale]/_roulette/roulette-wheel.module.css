@@ -1,0 +1,34 @@
+.wheel {
+  position: relative;
+  width: min(560px, 100%, 78svh);
+  aspect-ratio: 10 / 7;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  /* Read by the canvas for the "jc" on the hub. */
+  font-family: var(--font-display);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Flat SVG wheel shown until PixiJS is ready: squashed to roughly match the tilted wheel. */
+.fallbackTilt {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: translateY(-50%) scaleY(0.58);
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,42 @@
+{
+  "name": "jobcasino",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --env-file-if-exists=.env.test.local --import ./test/register.ts --experimental-test-module-mocks --enable-source-maps --test \"src/**/*.test.{ts,tsx}\" \"scripts/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:coverage",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
+    "db:test:up": "docker run -d --rm --name jobcasino-test-pg -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:54329:5432 postgres:17-alpine",
+    "db:test:down": "docker stop jobcasino-test-pg",
+    "test:coverage": "node -e \"fs.mkdirSync('coverage',{recursive:true})\" && node --env-file-if-exists=.env.test.local --import ./test/register.ts --experimental-test-module-mocks --enable-source-maps --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include=\"scripts/**\" --test-coverage-exclude=\"**/*.test.*\" --test-coverage-exclude=\"**/*.css\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"src/**/*.test.{ts,tsx}\" \"scripts/**/*.test.ts\" \"test/**/*.test.ts\" && node scripts/coverage-check.ts"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.30",
+    "next": "16.5.3",
+    "pg": "^8.23.1",
+    "pixi.js": "^8.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "happy-dom": "21.0.4",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@11.28.2"
+}
