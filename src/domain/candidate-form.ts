@@ -29,7 +29,6 @@ export type CandidateInput = {
   linkedinUrl: string | null;
   websiteUrl: string | null;
   openToIntros: boolean;
-  available: boolean;
 };
 
 export type CandidateField =
@@ -110,7 +109,6 @@ export function parseCandidateForm(
       linkedinUrl: linkedin.value,
       websiteUrl: website.value,
       openToIntros: checked(form, "openToIntros"),
-      available: checked(form, "available"),
     },
   };
 }

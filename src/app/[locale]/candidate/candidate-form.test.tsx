@@ -53,7 +53,6 @@ const stored = {
   linkedin: "jane-doe",
   website: "https://jane.dev",
   openToIntros: false,
-  available: true,
 };
 
 const $ = <T extends Element = HTMLElement>(root: Element, selector: string) =>
@@ -76,7 +75,7 @@ beforeEach(() => {
 });
 
 describe("candidate form", () => {
-  it("starts empty for a new candidate: no Spin link, intros and availability on", async () => {
+  it("starts empty for a new candidate: no Spin link, open to intros", async () => {
     const { container, unmount } = await render(
       <CandidateForm
         locale="en"
@@ -95,7 +94,8 @@ describe("candidate form", () => {
     );
     assert.equal(value(container, "profession"), "");
     assert.equal(checked(container, "openToIntros"), true);
-    assert.equal(checked(container, "available"), true);
+    // Only one switch left: "open to intros". Start dates are for after the match.
+    assert.equal(container.querySelector('input[name="available"]'), null);
     assert.equal(checked(container, "includeUndisclosed"), true);
     // No country yet: no cities to pick from.
     const city = $<HTMLSelectElement>(container, "#city");
@@ -279,7 +279,6 @@ describe("candidate form", () => {
     // The submitted country is back, with its cities.
     assert.equal(value(container, "country"), "c-de");
     assert.equal($<HTMLSelectElement>(container, "#city")?.disabled, false);
-    assert.equal(checked(container, "available"), false);
     assert.equal(value(container, "experience"), "");
     await unmount();
   });

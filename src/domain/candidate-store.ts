@@ -14,11 +14,10 @@ export async function loadCandidate(userId: string) {
     linkedin_url: string | null;
     website_url: string | null;
     open_to_intros: boolean;
-    availability_status: "available" | "unavailable";
     mode_ids: string[];
   }>(
     `SELECT p.profession_id, p.country_id, p.city_id, p.salary_min_amount, p.include_undisclosed_salary,
-            p.experience_years, p.linkedin_url, p.website_url, p.open_to_intros, p.availability_status,
+            p.experience_years, p.linkedin_url, p.website_url, p.open_to_intros,
             coalesce(array_agg(w.workplace_mode_id) FILTER (WHERE w.workplace_mode_id IS NOT NULL), '{}') AS mode_ids
        FROM candidate_profiles p
        LEFT JOIN candidate_workplace_preferences w ON w.candidate_id = p.id
@@ -43,7 +42,6 @@ export async function loadCandidate(userId: string) {
     linkedin: linkedinHandle(row.linkedin_url),
     website: row.website_url ?? "",
     openToIntros: row.open_to_intros,
-    available: row.availability_status === "available",
   };
 }
 
@@ -57,18 +55,17 @@ export async function saveCandidate(userId: string, input: CandidateInput) {
       `INSERT INTO candidate_profiles AS p (
          user_id, profession_id, country_id, city_id, experience_years,
          salary_min_amount, salary_currency_id, salary_period_id, include_undisclosed_salary,
-         linkedin_url, website_url, open_to_intros, availability_status)
+         linkedin_url, website_url, open_to_intros)
        VALUES ($1, $2, $3, $4, $5, $6::numeric,
          CASE WHEN $6::numeric IS NULL THEN NULL ELSE (SELECT id FROM salary_currencies WHERE code = 'USD') END,
          CASE WHEN $6::numeric IS NULL THEN NULL ELSE (SELECT id FROM salary_periods WHERE code = 'monthly') END,
-         $7, $8, $9, $10, $11)
+         $7, $8, $9, $10)
        ON CONFLICT (user_id) DO UPDATE SET
          profession_id = EXCLUDED.profession_id, country_id = EXCLUDED.country_id, city_id = EXCLUDED.city_id,
          experience_years = EXCLUDED.experience_years, salary_min_amount = EXCLUDED.salary_min_amount,
          salary_currency_id = EXCLUDED.salary_currency_id, salary_period_id = EXCLUDED.salary_period_id,
          include_undisclosed_salary = EXCLUDED.include_undisclosed_salary, linkedin_url = EXCLUDED.linkedin_url,
-         website_url = EXCLUDED.website_url, open_to_intros = EXCLUDED.open_to_intros,
-         availability_status = EXCLUDED.availability_status
+         website_url = EXCLUDED.website_url, open_to_intros = EXCLUDED.open_to_intros
        RETURNING id`,
       [
         userId,
@@ -81,7 +78,6 @@ export async function saveCandidate(userId: string, input: CandidateInput) {
         input.linkedinUrl,
         input.websiteUrl,
         input.openToIntros,
-        input.available ? "available" : "unavailable",
       ],
     );
     const candidateId = rows[0]?.id;

@@ -163,7 +163,6 @@ export async function candidate(
     salary?: number;
     includeUndisclosed?: boolean;
     openToIntros?: boolean;
-    available?: boolean;
     active?: boolean;
   } = {},
 ) {
@@ -171,8 +170,8 @@ export async function candidate(
   const id = await insertId(
     `INSERT INTO candidate_profiles (
        user_id, profession_id, country_id, city_id, salary_min_amount, salary_currency_id, salary_period_id,
-       include_undisclosed_salary, open_to_intros, availability_status, is_active)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+       include_undisclosed_salary, open_to_intros, is_active)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
     [
       o.userId ?? (await user()),
       ref[o.profession ?? "backend"],
@@ -183,7 +182,6 @@ export async function candidate(
       withSalary ? ref.monthly : null,
       o.includeUndisclosed ?? true,
       o.openToIntros ?? true,
-      (o.available ?? true) ? "available" : "unavailable",
       o.active ?? true,
     ],
   );

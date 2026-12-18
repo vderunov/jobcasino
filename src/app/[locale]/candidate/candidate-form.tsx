@@ -45,7 +45,7 @@ export function CandidateForm({
     const value = initial?.[name];
     return typeof value === "string" ? value : "";
   };
-  const flag = (name: "includeUndisclosed" | "openToIntros" | "available") =>
+  const flag = (name: "includeUndisclosed" | "openToIntros") =>
     state.values ? state.values[name]?.[0] === "on" : (initial?.[name] ?? true);
   const modes = new Set(
     state.values ? (state.values.modes ?? []) : (initial?.modes ?? []),
@@ -280,15 +280,6 @@ export function CandidateForm({
           />
           <Icon name="link" size={18} />
           {tc.openToIntros}
-        </label>
-        <label className={styles.toggle}>
-          <input
-            type="checkbox"
-            name="available"
-            defaultChecked={flag("available")}
-          />
-          <Icon name="clock" size={18} />
-          {tc.available}
         </label>
       </div>
 

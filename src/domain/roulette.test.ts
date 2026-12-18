@@ -325,12 +325,12 @@ describe("roulette (Postgres)", { skip: skipWithoutDb }, () => {
     });
   });
 
-  it("availability is read at spin time (§19.10)", async () => {
+  it("visibility is read at spin time (§19.10)", async () => {
     const employer = await spinningOpportunity();
     const off = await candidate();
     const on = await candidate();
     await db.query(
-      "UPDATE candidate_profiles SET availability_status = 'unavailable' WHERE id = $1",
+      "UPDATE candidate_profiles SET open_to_intros = false WHERE id = $1",
       [off],
     );
 

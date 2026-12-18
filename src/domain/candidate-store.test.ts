@@ -31,7 +31,6 @@ describe("candidate profile store (Postgres)", { skip: skipWithoutDb }, () => {
     linkedinUrl: "https://www.linkedin.com/in/ada-l",
     websiteUrl: "https://ada.dev/",
     openToIntros: true,
-    available: false,
   });
 
   it("has nothing to load before the first save", async () => {
@@ -55,7 +54,6 @@ describe("candidate profile store (Postgres)", { skip: skipWithoutDb }, () => {
         linkedin: "ada-l", // the form edits the handle only
         website: "https://ada.dev/",
         openToIntros: true,
-        available: false,
       },
     );
   });
@@ -91,7 +89,6 @@ describe("candidate profile store (Postgres)", { skip: skipWithoutDb }, () => {
       linkedinUrl: null,
       websiteUrl: null,
       modeIds: [ref.on_site as string],
-      available: true,
     });
     const { rows } = await db.query(
       "SELECT count(*)::int AS n FROM candidate_profiles WHERE user_id = $1",
@@ -107,7 +104,6 @@ describe("candidate profile store (Postgres)", { skip: skipWithoutDb }, () => {
         linkedin: values?.linkedin,
         website: values?.website,
         modes: values?.modes,
-        available: values?.available,
       },
       {
         city: "",
@@ -116,7 +112,6 @@ describe("candidate profile store (Postgres)", { skip: skipWithoutDb }, () => {
         linkedin: "",
         website: "",
         modes: [ref.on_site],
-        available: true,
       },
     );
   });

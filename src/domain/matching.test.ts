@@ -49,12 +49,11 @@ describe("matching pools (Postgres)", { skip: skipWithoutDb }, () => {
     assert.deepEqual(await opportunityPool(db, c), [active, future].sort());
   });
 
-  it("employer roulette: only active, open, available candidates of the same profession (§19.2)", async () => {
+  it("employer roulette: only active, open candidates of the same profession (§19.2)", async () => {
     const o = await opportunity();
     const ok = await candidate();
     await candidate({ profession: "designer" });
     await candidate({ openToIntros: false });
-    await candidate({ available: false });
     await candidate({ active: false });
 
     assert.deepEqual(await candidatePool(db, o), [ok]);

@@ -11,7 +11,7 @@ type Db = Pick<PoolClient, "query">;
 export type RunTx = <T>(fn: (db: Db) => Promise<T>) => Promise<T>;
 
 /** Bump when the matching rules (view eligible_pairs) change meaning. */
-export const RULES_VERSION = 2; // v2: blocks and suspensions (0010)
+export const RULES_VERSION = 3; // v2: blocks and suspensions (0010); v3: no availability (0012)
 /** How long a request waits for an answer. Expiry is applied on access, no background jobs. */
 export const INTRO_TTL = "3 days";
 /** Spins one company may make across all its roles, per 24-hour window. */
@@ -268,7 +268,7 @@ async function spinOnce(
   const candidateId = side.kind === "candidate" ? side.candidateId : entityId;
   const opportunityId =
     side.kind === "opportunity" ? side.opportunityId : entityId;
-  // Lock both rows: a concurrent change of availability or status fails this
+  // Lock both rows: a concurrent change of visibility or status fails this
   // transaction instead of sending a request the other side has just switched off.
   await db.query("SELECT 1 FROM candidate_profiles WHERE id = $1 FOR SHARE", [
     candidateId,

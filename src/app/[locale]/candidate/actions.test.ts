@@ -45,7 +45,6 @@ describe("saveCandidateAction (Postgres)", { skip: skipWithoutDb }, () => {
         modes: [String(ref.worldwide_remote)],
         salary: "3000",
         openToIntros: "on",
-        available: "on",
       });
   });
   after(closeTestDb);
