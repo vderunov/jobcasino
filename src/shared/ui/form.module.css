@@ -171,6 +171,28 @@
   gap: 20px;
 }
 
+/* Side-by-side fields share label / control / notes rows, so a label that wraps to two
+   lines (longer in Ukrainian) doesn't push its control below the neighbour's. */
+.grid > .field {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 8px;
+}
+
+/* No notes: no empty third row, whose gap would add space below the field. */
+.grid > .field:not(:has(> .fieldNotes)) {
+  grid-row: span 2;
+}
+
+.grid > .field > label {
+  align-self: end;
+}
+
+.fieldNotes {
+  display: grid;
+  gap: 8px;
+}
+
 .fieldset {
   display: grid;
   gap: 12px;
