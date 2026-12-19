@@ -113,7 +113,8 @@ export function RoulettePanel({
           action={newSearchAction.bind(null, locale, target)}
           className={styles.newSearch}
         >
-          <button type="submit" className={styles.ghost}>
+          {/* Off while a request waits: a new search can't lift that pause, so it would do nothing. */}
+          <button type="submit" className={styles.ghost} disabled={waiting}>
             <Icon name="arrow" size={18} />
             {t.roulette.newSearch}
           </button>

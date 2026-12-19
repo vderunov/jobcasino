@@ -141,10 +141,24 @@ describe("RoulettePanel", () => {
     await unmount();
   });
 
-  it("always offers a new search", async () => {
+  it("offers a new search", async () => {
     const { container, unmount } = await panel({});
-    assert.equal(text(container, ".newSearch button"), en.roulette.newSearch);
+    const button =
+      container.querySelector<HTMLButtonElement>(".newSearch button");
+    assert.equal(button?.textContent, en.roulette.newSearch);
+    assert.equal(button?.disabled, false);
     assert.equal(text(container, ".newSearch span"), en.roulette.newSearchHint);
+    await unmount();
+  });
+
+  it("turns new search off while a request waits", async () => {
+    const { container, unmount } = await panel(
+      { waitingIntroId: waitingIntro.id },
+      waitingIntro,
+    );
+    const button =
+      container.querySelector<HTMLButtonElement>(".newSearch button");
+    assert.equal(button?.disabled, true);
     await unmount();
   });
 });
