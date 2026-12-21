@@ -27,10 +27,21 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getDictionary();
+  const { locale, t } = await getDictionary();
   return {
+    // Social previews (LinkedIn, Telegram, Slack) need absolute URLs; the image itself is
+    // opengraph-image.jpg next to this layout, a shot of the landing hero.
+    metadataBase: new URL("https://jobcasino.dev"),
     title: t.meta.title,
     description: t.meta.description,
+    openGraph: {
+      type: "website",
+      siteName: "Jobcasino",
+      title: t.meta.title,
+      description: t.meta.description,
+      locale: locale === "uk" ? "uk_UA" : "en_US",
+    },
+    twitter: { card: "summary_large_image" },
     alternates: {
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
     },
